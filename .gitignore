@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Face recognition data
+faces/
+!faces/.gitkeep
+unknown_faces/
+encodings.pkl
+
+# Test data
+test_photos/
+organized_photos/
+
+# Configuration (may contain sensitive paths)
+config.yaml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

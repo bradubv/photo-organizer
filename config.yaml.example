@@ -1,0 +1,65 @@
+# Photo Organizer Configuration Template
+# Copy this file to config.yaml and customize the paths
+
+# Source folder containing photos from your phone
+source_folder: "/path/to/your/download/folder"
+
+# Destination folder where organized photos will be stored
+destination_folder: "/path/to/organized/photos"
+
+# Folder containing reference photos for face recognition
+# Structure: faces/PersonName/photo1.jpg, faces/PersonName/photo2.jpg
+faces_folder: "./faces"
+
+# Folder where unknown faces will be saved for later identification
+unknown_faces_folder: "./unknown_faces"
+
+# Trip detection settings
+trip_detection:
+  # Maximum distance in kilometers to consider photos part of the same location cluster
+  location_radius_km: 50
+  # Minimum number of photos to form a trip
+  min_photos_per_trip: 5
+  # Maximum days between photos in the same trip
+  max_days_gap: 3
+
+# Food detection settings
+food_detection:
+  # Enable barcode detection
+  detect_barcodes: true
+  # Enable nutrition facts detection
+  detect_nutrition_facts: true
+  # Output format for nutrition data (json or csv)
+  nutrition_output_format: "json"
+  # Confidence threshold for text detection (0.0-1.0)
+  ocr_confidence_threshold: 0.5
+
+# Face recognition settings
+face_recognition:
+  # Face detection model: 'hog' (faster, CPU) or 'cnn' (more accurate, GPU)
+  detection_model: "hog"
+  # Tolerance for face matching (lower is more strict, 0.6 is default)
+  tolerance: 0.6
+  # Save crops of unknown faces for later training
+  save_unknown_faces: true
+
+# File naming settings
+file_naming:
+  # Date format in filename (YYYYMMDD)
+  date_format: "%Y%m%d"
+  # Label for photos with no detected faces
+  no_faces_label: "NoFaces"
+  # Separator between names
+  name_separator: "_"
+
+# File handling
+file_handling:
+  # Whether to move or copy files (move/copy)
+  operation: "move"
+  # Supported image extensions
+  supported_extensions:
+    - .jpg
+    - .jpeg
+    - .png
+    - .heic
+    - .heif
